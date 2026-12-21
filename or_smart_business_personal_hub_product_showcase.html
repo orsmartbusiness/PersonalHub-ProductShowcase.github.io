@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORTIS K SIKOWAI | OR SMART BUSINESS</title>
+    <meta name="description" content="Pembuat Alat Digital Sederhana & Founder OR SMART BUSINESS. Build Smarter. Grow Better. Berbasis di Jayapura, Papua.">
+    
+    <!-- Favicon: Logo "OR" yang muncul di tab browser & hasil pencarian -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23102D50'/%3E%3Cstop offset='100%25' stop-color='%232563EB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Inter, Arial, sans-serif' font-size='28' font-weight='800'%3EOR%3C/text%3E%3C/svg%3E">
+    <!-- Ikon saat link disimpan ke layar utama HP -->
+    <link rel="apple-touch-icon" href="profil-ortis.png">
+    
+    <!-- Google Fonts: Inter (ringan dan sangat mudah dibaca) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. VARIABEL WARNA & RESET DASAR
+           ========================================= */
+        :root {
+            --navy-dark: #102D50;
+            --navy-primary: #2563EB;
+            --navy-hover: #1D4ED8;
+            --steel-blue: #475569;
+            --steel-light: #64748B;
+            --gold: #F59E0B;
+            --gold-hover: #D97706;
+            --bg-white: #FFFFFF;
+            --bg-soft: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --border-color: #E2E8F0;
+            --text-dark: #0F172A;
+            --success: #10B981;
+            --danger: #EF4444;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --shadow-sm: 0 2px 8px rgba(16, 45, 80, 0.06);
+            --shadow-md: 0 10px 25px rgba(16, 45, 80, 0.08);
+            --shadow-lg: 0 20px 40px rgba(16, 45, 80, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden; /* Mencegah geser ke samping di layar HP */
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Utilitas Animasi Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           2. NAVBAR (STICKY)
+           ========================================= */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 0;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            color: var(--navy-dark);
+            font-size: 1.15rem;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-badge {
+            background: linear-gradient(135deg, var(--navy-dark), var(--navy-primary));
+            color: #FFFFFF;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 800;
+            box-shadow: 0 4px 10px rgba(16, 45, 80, 0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--steel-blue);
+            padding: 6px 4px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--navy-primary);
+        }
+
+        /* =========================================
+           3. HERO SECTION (MOBILE-FIRST)
+           ========================================= */
+        .hero {
+            padding: 48px 0 64px;
+            background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .hero-text {
+            text-align: center;
+            width: 100%;
+        }
+
+        .tagline-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 158, 11, 0.12);
+            color: #B45309;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .hero-title {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: var(--navy-dark);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .hero-role {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--navy-primary);
+            margin-bottom: 16px;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--steel-blue);
+            max-width: 540px;
+            margin: 0 auto 28px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 340px;
+            margin: 0 auto;
+        }
+
+        /* Tombol Standar Besar & Nyaman untuk Jempol */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 24px;
+            border-radius: var(--radius-sm);
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            min-height: 50px;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: var(--navy-primary);
+            color: #FFFFFF;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--navy-hover);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-secondary {
+            background: var(--navy-dark);
+            color: #FFFFFF;
+            box-shadow: 0 6px 16px rgba(16, 45, 80, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: #173E6E;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--navy-dark);
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-hover);
+            color: #FFFFFF;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--navy-dark);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--navy-primary);
+            color: var(--navy-primary);
+        }
+
+        /* Bingkai Foto Profil */
+        .hero-image-wrapper {
+            position: relative;
+            width: 240px;
+            height: 290px;
+            margin: 0 auto;
+        }
+
+        .hero-image-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--navy-dark), var(--navy-primary));
+            border-radius: var(--radius-lg);
+            transform: rotate(-4deg);
+            opacity: 0.15;
+        }
+
+        .hero-photo {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: var(--radius-lg);
+            border: 4px solid #FFFFFF;
+            box-shadow: var(--shadow-lg);
+            background-color: var(--navy-dark);
+        }
+
+        .location-badge {
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #FFFFFF;
+            color: var(--navy-dark);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* =========================================
+           4. SECTION UMUM & TENTANG SAYA
+           ========================================= */
+        section {
+            padding: 64px 0;
+        }
+
+        .section-soft {
+            background-color: var(--bg-soft);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 40px;
+        }
+
+        .section-kicker {
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--navy-dark);
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: var(--steel-blue);
+            font-size: 0.98rem;
+        }
+
+        .about-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .about-card p {
+            color: var(--steel-blue);
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+
+        .about-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            color: var(--navy-dark);
+            font-size: 0.95rem;
+        }
+
+        .highlight-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--navy-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* =========================================
+           5. KARYA & PRODUK (DENGAN FILTER)
+           ========================================= */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+
+        .filter-btn {
+            background: var(--bg-white);
+            border: 1.5px solid var(--border-color);
+            color: var(--steel-blue);
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--navy-primary);
+            color: var(--navy-primary);
+        }
+
+        .filter-btn.active {
+            background: var(--navy-dark);
+            border-color: var(--navy-dark);
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(16, 45, 80, 0.2);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(37, 99, 235, 0.3);
+        }
+
+        .product-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .product-cat {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--navy-primary);
+            background: rgba(37, 99, 235, 0.08);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .status-rilis {
+            background: rgba(16, 185, 129, 0.12);
+            color: #047857;
+        }
+
+        .status-beta {
+            background: rgba(245, 158, 11, 0.15);
+            color: #B45309;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--navy-dark);
+            margin-bottom: 10px;
+        }
+
+        .product-desc {
+            color: var(--steel-blue);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        .product-cta {
+            width: 100%;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--bg-soft);
+            border-radius: var(--radius-md);
+            border: 1px dashed var(--border-color);
+            color: var(--steel-blue);
+            grid-column: 1 / -1;
+        }
+
+        /* =========================================
+           6. WIDGET INTERAKTIF (KALKULATOR MARGIN)
+           ========================================= */
+        .calc-wrapper {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, #1E3A8A 100%);
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            color: #FFFFFF;
+            box-shadow: var(--shadow-lg);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .calc-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .calc-header h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .calc-header p {
+            color: #CBD5E1;
+            font-size: 0.95rem;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #E2E8F0;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: 16px;
+            font-weight: 700;
+            color: var(--steel-light);
+            font-size: 1rem;
+        }
+
+        .calc-input {
+            width: 100%;
+            padding: 14px 16px 14px 46px;
+            border-radius: var(--radius-sm);
+            border: 2px solid transparent;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--navy-dark);
+            background: #FFFFFF;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .calc-input:focus {
+            border-color: var(--gold);
+        }
+
+        .calc-results {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            text-align: center;
+        }
+
+        .result-box span {
+            display: block;
+            font-size: 0.82rem;
+            color: #CBD5E1;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .result-box strong {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: #FFFFFF;
+        }
+
+        .result-box strong.profit-positive {
+            color: #34D399;
+        }
+
+        .result-box strong.profit-negative {
+            color: #F87171;
+        }
+
+        .calc-note {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #CBD5E1;
+        }
+
+        /* =========================================
+           7. KONTAK & KOMUNITAS
+           ========================================= */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+        }
+
+        .icon-wa { background: rgba(16, 185, 129, 0.12); color: #059669; }
+        .icon-lynk { background: rgba(245, 158, 11, 0.15); color: #D97706; }
+        .icon-mail { background: rgba(37, 99, 235, 0.1); color: var(--navy-primary); }
+
+        .contact-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--navy-dark);
+        }
+
+        .contact-card p {
+            font-size: 0.9rem;
+            color: var(--steel-light);
+            word-break: break-all;
+        }
+
+        /* =========================================
+           8. FOOTER & TOAST NOTIFICATION
+           ========================================= */
+        footer {
+            background: var(--navy-dark);
+            color: #CBD5E1;
+            padding: 32px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: #FFFFFF;
+        }
+
+        /* Notifikasi Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--navy-dark);
+            color: #FFFFFF;
+            padding: 12px 22px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            z-index: 999;
+            opacity: 0;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* =========================================
+           9. RESPONSIVE DESKTOP (MIN-WIDTH: 768px)
+           ========================================= */
+        @media (min-width: 768px) {
+            .nav-links {
+                gap: 28px;
+            }
+
+            .hero {
+                padding: 80px 0 96px;
+            }
+
+            .hero-grid {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+                gap: 48px;
+            }
+
+            .hero-text {
+                text-align: left;
+                flex: 1;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-desc {
+                margin: 0 0 32px;
+                font-size: 1.08rem;
+            }
+
+            .hero-actions {
+                flex-direction: row;
+                margin: 0;
+                max-width: none;
+                width: auto;
+            }
+
+            .hero-image-wrapper {
+                width: 320px;
+                height: 390px;
+                flex-shrink: 0;
+            }
+
+            .about-highlights {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .calc-wrapper {
+                padding: 40px;
+            }
+
+            .calc-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .calc-results {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR STICKY -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#beranda" class="brand-logo" aria-label="Beranda OR SMART BUSINESS">
+                <span class="brand-badge">OR</span>
+                <span>SMART BUSINESS</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#tentang">Tentang</a></li>
+                    <li><a href="#karya">Karya</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="beranda" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <div class="tagline-pill">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        Build Smarter. Grow Better.
+                    </div>
+                    <h1 class="hero-title">ORTIS K SIKOWAI</h1>
+                    <p class="hero-role">Pembuat Alat Digital Sederhana &amp; Founder OR SMART BUSINESS</p>
+                    <p class="hero-desc">
+                        Membantu pemilik usaha kecil, kios sembako, dan pelaku UMKM mengelola catatan serta keuntungan bisnis jauh lebih mudah langsung dari HP—tanpa ribet, tanpa aplikasi berat.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#karya" class="btn btn-primary">
+                            Lihat Karya
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                        </a>
+                        <a href="https://wa.me/6285134817785?text=Halo%20Ortis,%20saya%20tertarik%20dengan%20alat%20digital%20OR%20SMART%20BUSINESS" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                            Hubungi Saya
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-image-wrapper">
+                    <div class="hero-image-bg"></div>
+                    <!-- Simpan foto Anda di folder yang sama dengan nama profil-ortis.png -->
+                    <img 
+                        src="profil-ortis.png" 
+                        alt="Foto Ortis K Sikowai - Founder OR SMART BUSINESS" 
+                        class="hero-photo"
+                        onerror="this.onerror=null; this.src='https://placehold.co/320x390/102D50/FFFFFF?text=ORTIS+K+SIKOWAI';"
+                    >
+                    <div class="location-badge">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        Jayapura, Papua
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TENTANG SAYA -->
+        <section id="tentang" class="section-soft">
+            <div class="container reveal">
+                <div class="section-header">
+                    <div class="section-kicker">Tentang Saya</div>
+                    <h2 class="section-title">Teknologi Sederhana untuk Usaha Nyata</h2>
+                </div>
+
+                <div class="about-card">
+                    <p>
+                        Halo! Saya <strong>Ortis K Sikowai</strong> dari <strong>Jayapura, Papua</strong>. Saya membangun <strong>OR SMART BUSINESS</strong> karena melihat banyak pedagang kecil dan pemilik kios sembako yang sebenarnya hebat berjualan, namun sering kewalahan saat menghitung modal, laba bersih, dan arus kas harian.
+                    </p>
+                    <p>
+                        Prinsip saya sederhana: alat digital tidak harus mahal, rumit, atau penuh istilah teknis. Semua produk yang saya buat dirancang ringan, ramah kuota, dan bisa langsung dipakai dari layar smartphone Android kapan saja.
+                    </p>
+
+                    <div class="about-highlights">
+                        <div class="highlight-item">
+                            <div class="highlight-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                            </div>
+                            <span>Nyaman di Layar HP</span>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+                            </div>
+                            <span>Ringan &amp; Cepat Dibuka</span>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path><path d="M12 18V6"></path></svg>
+                            </div>
+                            <span>Fokus Untung UMKM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KARYA & PRODUK -->
+        <section id="karya">
+            <div class="container reveal">
+                <div class="section-header">
+                    <div class="section-kicker">Karya &amp; Produk</div>
+                    <h2 class="section-title">Alat Digital Siap Pakai</h2>
+                    <p class="section-subtitle">Pilih kategori di bawah untuk melihat alat bantu usaha dari ekosistem OR SMART BUSINESS.</p>
+                </div>
+
+                <!-- Tombol Filter Kategori -->
+                <div class="filter-bar" role="tablist" aria-label="Filter Produk">
+                    <button class="filter-btn active" data-filter="Semua">Semua</button>
+                    <button class="filter-btn" data-filter="Alat UMKM">Alat UMKM</button>
+                    <button class="filter-btn" data-filter="Eksperimen">Eksperimen</button>
+                </div>
+
+                <!-- Wadah Kartu Produk (Dirender oleh JavaScript) -->
+                <div class="products-grid" id="productsGrid"></div>
+            </div>
+        </section>
+
+        <!-- WIDGET INTERAKTIF: COBA HITUNG CEPAT -->
+        <section class="section-soft">
+            <div class="container reveal">
+                <div class="calc-wrapper">
+                    <div class="calc-header">
+                        <h3>Coba Hitung Cepat</h3>
+                        <p>Simulasi margin keuntungan barang dagangan Anda secara instan.</p>
+                    </div>
+
+                    <div class="calc-grid">
+                        <div class="input-group">
+                            <label for="hargaModal">Harga Modal (Beli)</label>
+                            <div class="input-wrapper">
+                                <span class="input-prefix">Rp</span>
+                                <input type="number" id="hargaModal" class="calc-input" placeholder="0" min="0" inputmode="numeric">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="hargaJual">Harga Jual</label>
+                            <div class="input-wrapper">
+                                <span class="input-prefix">Rp</span>
+                                <input type="number" id="hargaJual" class="calc-input" placeholder="0" min="0" inputmode="numeric">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calc-results">
+                        <div class="result-box">
+                            <span>Laba Bersih</span>
+                            <strong id="hasilLaba">Rp 0</strong>
+                        </div>
+                        <div class="result-box">
+                            <span>Persentase Margin</span>
+                            <strong id="hasilMargin">0%</strong>
+                        </div>
+                    </div>
+
+                    <p class="calc-note">
+                        Ingin pencatatan stok, kasir, dan laporan bulanan lengkap? Cek produk penuh kami di <a href="https://lynk.id/sikowaiortis" target="_blank" rel="noopener noreferrer" style="color: #FCD34D; font-weight: 700; text-decoration: underline;">Lynk.id</a>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- KONTAK & KOMUNITAS -->
+        <section id="kontak">
+            <div class="container reveal">
+                <div class="section-header">
+                    <div class="section-kicker">Kontak &amp; Komunitas</div>
+                    <h2 class="section-title">Mari Terhubung &amp; Bertumbuh</h2>
+                    <p class="section-subtitle">Punya pertanyaan, saran alat baru, atau ingin berkolaborasi? Hubungi saya lewat kanal di bawah ini.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Kartu WhatsApp -->
+                    <div class="contact-card">
+                        <div class="contact-icon icon-wa">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                        </div>
+                        <h3>WhatsApp</h3>
+                        <p>0851-3481-7785</p>
+                        <a href="https://wa.me/6285134817785?text=Halo%20Ortis,%20saya%20melihat%20website%20OR%20SMART%20BUSINESS" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; background: #059669;">
+                            Chat Sekarang
+                        </a>
+                    </div>
+
+                    <!-- Kartu Lynk.id -->
+                    <div class="contact-card">
+                        <div class="contact-icon icon-lynk">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                        </div>
+                        <h3>Toko Digital (Lynk.id)</h3>
+                        <p>lynk.id/sikowaiortis</p>
+                        <a href="https://lynk.id/sikowaiortis" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="width: 100%;">
+                            Buka Lynk.id
+                        </a>
+                    </div>
+
+                    <!-- Kartu Email -->
+                    <div class="contact-card">
+                        <div class="contact-icon icon-mail">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </div>
+                        <h3>Email Resmi</h3>
+                        <p id="emailText">orsmartbusiness@gmail.com</p>
+                        <button type="button" id="copyEmailBtn" class="btn btn-secondary" style="width: 100%;">
+                            Salin Email
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 <strong>ORTIS K SIKOWAI</strong> &bull; OR SMART BUSINESS. Built with simplicity.</p>
+        </div>
+    </footer>
+
+    <!-- NOTIFIKASI TOAST -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span id="toastMessage">Email berhasil disalin!</span>
+    </div>
+
+    <script>
+        /* =========================================
+           1. DATA PRODUK (MUDAH DI-UPDATE)
+           ========================================= */
+        const products = [
+            {
+                id: 1,
+                title: "Dasboard Pintar UMKM",
+                category: "Alat UMKM",
+                status: "Rilis",
+                description: "Web dashboard praktis untuk pedagang kecil & kios sembako di Jayapura guna memantau omzet dan catatan harian lebih rapi.",
+                link: "https://lynk.id/sikowaiortis",
+                ctaText: "Lihat di Lynk.id"
+            },
+            {
+                id: 2,
+                title: "Kalkulator UMKM untuk Rakyat",
+                category: "Alat UMKM",
+                status: "Rilis",
+                description: "Kalkulator laba dan arus kas satu file tanpa ribet. Langsung bisa menghitung untung bersih barang dagangan dari HP.",
+                link: "https://lynk.id/sikowaiortis",
+                ctaText: "Dapatkan Alatnya"
+            },
+            {
+                id: 3,
+                title: "UMKM Rakyat – Smart Kasir",
+                category: "Alat UMKM",
+                status: "Segera / Beta",
+                description: "Solusi kasir ringan dari ekosistem OR SMART BUSINESS untuk membantu pencatatan transaksi harian kios lebih cepat.",
+                link: "https://lynk.id/sikowaiortis",
+                ctaText: "Cek Info di Lynk.id"
+            }
+        ];
+
+        /* =========================================
+           2. RENDER PRODUK & FILTER (LOCALSTORAGE)
+           ========================================= */
+        const productsGrid = document.getElementById('productsGrid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const STORAGE_KEY = 'or_smart_business_filter';
+
+        function renderProducts(filterCategory) {
+            const filtered = filterCategory === 'Semua' 
+                ? products 
+                : products.filter(item => item.category === filterCategory);
+
+            if (filtered.length === 0) {
+                productsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <p><strong>Belum ada produk di kategori "${filterCategory}".</strong><br>Eksperimen baru sedang disiapkan!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            productsGrid.innerHTML = filtered.map(product => {
+                const statusClass = product.status.toLowerCase().includes('rilis') ? 'status-rilis' : 'status-beta';
+                return `
+                    <article class="product-card">
+                        <div class="product-top">
+                            <span class="product-cat">${product.category}</span>
+                            <span class="status-badge ${statusClass}">&bull; ${product.status}</span>
+                        </div>
+                        <h3 class="product-title">${product.title}</h3>
+                        <p class="product-desc">${product.description}</p>
+                        <a href="${product.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary product-cta">
+                            ${product.ctaText}
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                        </a>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function setActiveFilter(category) {
+            filterButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === category);
+            });
+            try {
+                localStorage.setItem(STORAGE_KEY, category);
+            } catch (e) {
+                // Abaikan jika browser memblokir localStorage
+            }
+            renderProducts(category);
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                setActiveFilter(btn.dataset.filter);
+            });
+        });
+
+        // Muat filter terakhir dari localStorage saat halaman dibuka
+        let savedFilter = 'Semua';
+        try {
+            savedFilter = localStorage.getItem(STORAGE_KEY) || 'Semua';
+        } catch (e) {
+            savedFilter = 'Semua';
+        }
+        setActiveFilter(savedFilter);
+
+        /* =========================================
+           3. KALKULATOR MARGIN (COBA HITUNG CEPAT)
+           ========================================= */
+        const inputModal = document.getElementById('hargaModal');
+        const inputJual = document.getElementById('hargaJual');
+        const hasilLaba = document.getElementById('hasilLaba');
+        const hasilMargin = document.getElementById('hasilMargin');
+
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                maximumFractionDigits: 0
+            }).format(angka);
+        }
+
+        function hitungMargin() {
+            const modal = parseFloat(inputModal.value) || 0;
+            const jual = parseFloat(inputJual.value) || 0;
+
+            if (modal === 0 && jual === 0) {
+                hasilLaba.textContent = 'Rp 0';
+                hasilMargin.textContent = '0%';
+                hasilLaba.className = '';
+                hasilMargin.className = '';
+                return;
+            }
+
+            const laba = jual - modal;
+            const margin = jual > 0 ? (laba / jual) * 100 : 0;
+
+            hasilLaba.textContent = formatRupiah(laba);
+            hasilMargin.textContent = `${margin.toFixed(1)}%`;
+
+            if (laba > 0) {
+                hasilLaba.className = 'profit-positive';
+                hasilMargin.className = 'profit-positive';
+            } else if (laba < 0) {
+                hasilLaba.className = 'profit-negative';
+                hasilMargin.className = 'profit-negative';
+            } else {
+                hasilLaba.className = '';
+                hasilMargin.className = '';
+            }
+        }
+
+        inputModal.addEventListener('input', hitungMargin);
+        inputJual.addEventListener('input', hitungMargin);
+
+        /* =========================================
+           4. SALIN EMAIL & NOTIFIKASI TOAST
+           ========================================= */
+        const copyEmailBtn = document.getElementById('copyEmailBtn');
+        const emailText = document.getElementById('emailText').textContent.trim();
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        let toastTimer;
+
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2600);
+        }
+
+        function fallbackCopyText(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.opacity = '0';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Email berhasil disalin!');
+            } catch (err) {
+                showToast('Gagal menyalin email.');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        copyEmailBtn.addEventListener('click', () => {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(emailText)
+                    .then(() => showToast('Email berhasil disalin!'))
+                    .catch(() => fallbackCopyText(emailText));
+            } else {
+                fallbackCopyText(emailText);
+            }
+        });
+
+        /* =========================================
+           5. ANIMASI HALUS SAAT SCROLL
+           ========================================= */
+        const revealElements = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => observer.observe(el));
+        } else {
+            revealElements.forEach(el => el.classList.add('visible'));
+        }
+    </script>
+</body>
+</html>
